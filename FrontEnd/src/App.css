@@ -36,6 +36,28 @@
     transform: rotate(360deg);
 
   }
+  /* Ensure full height layout */
+html, body, #root, .app-container {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main content should push footer to bottom */
+main {
+  flex: 1;
+}
+
+/* Footer styling */
+.footer {
+  background-color: #222;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  width: 100%;
+}
+
   
 }
 

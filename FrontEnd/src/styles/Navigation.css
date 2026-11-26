@@ -1,0 +1,54 @@
+/* Navbar Styling */
+.navbar {
+    padding: 10px 20px;
+  }
+  
+  /* Navigation Links */
+  .navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Adds spacing between menu items */
+  }
+  
+  /* Fix Alignment of Dropdown */
+  .dropdown {
+    margin-left: auto; /* Pushes dropdown to the right */
+  }
+  
+  /* Fix Button Styling */
+  .btn-secondary {
+    background-color: black;
+    border: none;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Space between icon and text */
+  }
+  
+  .btn-secondary i {
+    color: white;
+  }
+  
+  /* Fix Dropdown Alignment */
+  .dropdown-menu {
+    right: 0;
+    left: auto;
+  }
+  
+  /* Responsive Fix */
+  @media (max-width: 992px) {
+    .navbar-collapse {
+      text-align: center;
+    }
+  
+    .navbar-nav {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .dropdown {
+      margin: 10px 0;
+    }
+    
+  }
+  

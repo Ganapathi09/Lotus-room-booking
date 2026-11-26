@@ -3,6 +3,7 @@ import axios from "axios";
 import { Link, useParams } from "react-router-dom";
 import { Button, Col, Row } from "react-bootstrap";
 import moment from "moment";
+import StripeCheckout from 'react-stripe-checkout';
 
 function Bookingscreen() {
   const [loading, setLoading] = useState(true);
@@ -21,12 +22,11 @@ function Bookingscreen() {
 
   useEffect(() => {
     async function fetchDatabyid() {
-    //if user is ? login go to login page
+      //if user is ? login go to login page
 
-    if (! localStorage.getItem("currentUser")){
-      window.location.reload='/login'
-    }
-
+      if (!localStorage.getItem("currentUser")) {
+        window.location.reload = '/login'
+      }
 
       try {
         setLoading(true);
@@ -37,10 +37,10 @@ function Bookingscreen() {
         setroom(data);
 
         setTotalamount(data.rentperday * totalDays);
-        
+
         // gst in %
-        var cgst = (data.rentperday *totalDays* 9) / 100;
-        var sgst = (data.rentperday *totalDays* 9) / 100;
+        var cgst = (data.rentperday * totalDays * 9) / 100;
+        var sgst = (data.rentperday * totalDays * 9) / 100;
         setTotalamount(data.rentperday * totalDays + cgst + sgst);
         setLoading(false);
       } catch (error) {
@@ -51,19 +51,25 @@ function Bookingscreen() {
     fetchDatabyid();
   }, [roomid]);
 
-  async function bookRoom() {
-    const bookingDetails = {
-      room,
-      userid: JSON.parse(localStorage.getItem("currentUser"))._id,
-      fromDate,
-      toDate,
-      totalAmount,
-      totalDays,
-    };
-    try {
-      const result = await axios.post("/api/bookings/bookroom", bookingDetails);
-    } catch (error) { }
-  }
+ 
+
+ async function onToken(token){
+  console.log(token);
+
+  const bookingDetails = {
+    room,
+    userid: JSON.parse(localStorage.getItem("currentUser"))._id,
+    fromDate,
+    toDate,
+    totalAmount,
+    totalDays,
+    token
+  };
+  try {
+    const result = await axios.post("/api/bookings/bookroom", bookingDetails);
+  } catch (error) { }
+
+}
 
   return (
     <div className="m-5">
@@ -97,15 +103,26 @@ function Bookingscreen() {
                   <p>Total Days : {totalDays}</p>
                   <p>Rent per Days : {room.rentperday}</p>
                   <p>Sub Total : {room.rentperday * totalDays}</p>
-                  <p>CGST 9% : {(room.rentperday *totalDays* 9) / 100}</p>
-                  <p>SGST 9% : {(room.rentperday * totalDays* 9) / 100}</p>
+                  <p>CGST 9% : {(room.rentperday * totalDays * 9) / 100}</p>
+                  <p>SGST 9% : {(room.rentperday * totalDays * 9) / 100}</p>
                   <p>Total Amount : {totalAmount}</p>
                 </b>
               </div>
+
+
               <div style={{ float: "right" }}>
-                <Button className="btn btn-primary m-2" onClick={bookRoom}>
+               
+                <StripeCheckout
+                amount={totalAmount * 100}
+                  token={onToken}
+                  currency="INR"
+                  stripeKey="pk_test_51NM5FaSFrQhhCX5yMtHjsVcAiwQab7OifUavfRdya7Df5s8M9rlZO2O8kKjkSvtMfoyQW5h6dkZTJgUxcUVnMJHt00By2Wjxh9"
+                >
+                   <Button className="btn btn-primary m-2">
                   Paynow
                 </Button>
+                  </StripeCheckout>
+
                 <Link to="/home">
                   <Button className="btn btn-primary">Go back</Button>
                 </Link>

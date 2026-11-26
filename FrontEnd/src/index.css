@@ -65,5 +65,10 @@ hr{
   box-shadow: none;
 
 }
+/* Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 
 

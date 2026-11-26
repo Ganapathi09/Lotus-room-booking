@@ -1,0 +1,113 @@
+/* Full-page layout with gradient background */
+.about-container {
+    background: linear-gradient(to right, #0f0f0f, #1c1c1c);
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+.about-box {
+  background: #f8f8f8;
+  color: #333;
+  border: 2px solid #dcdcdc;
+}
+
+/* Stylish content box */
+.about-content {
+  max-width: 80%;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 40px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Title with gold effect */
+.about-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  background: linear-gradient(to right, #f4d03f, #e67e22);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 10px;
+}
+
+/* Subtitle styling */
+.about-subtitle {
+  font-size: 1.5rem;
+  font-style: italic;
+  color: #f1c40f;
+  margin-bottom: 20px;
+}
+
+/* Image Styling */
+.about-image {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0px 4px 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Section headings */
+.about-section h2 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #ebe9e3;
+  margin-bottom: 10px;
+}
+
+/* Paragraph text */
+.about-section p {
+  font-size: 1.3rem;
+  color: #ddd;
+  line-height: 1.8;
+}
+
+/* List styling */
+.about-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.about-list li {
+  font-size: 1.3rem;
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+}
+
+.about-list li::before {
+  content: "✔";
+  color: #f1c40f;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+/* Contact Box */
+.contact-box {
+  background: rgba(255, 215, 0, 0.2);
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+  font-size: 1.3rem;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
